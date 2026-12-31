@@ -13,7 +13,7 @@
   import Play from '@lucide/svelte/icons/play';
   import Projects from '$lib/Projects.svelte';
   import Constellation from '$lib/Constellation.svelte';
-  import { profile, sections, experience, skills, type Section } from '$lib/portfolio';
+  import { profile, openSource, linkedin, sections, experience, education, skills, type Section } from '$lib/portfolio';
   import './style.css';
 
   let theme = $state<'dark'|'light'>('dark');
@@ -74,7 +74,7 @@
 
 <svelte:head>
   <title>Reece DeAlmeida — Computer Engineering</title>
-  <meta name="description" content="Reece DeAlmeida, incoming Computer Engineering student at the University of Houston. Projects in avionics, embedded Linux, ground systems and automation." />
+  <meta name="description" content="Reece DeAlmeida, Computer Engineering student at the University of Houston. Projects in avionics, embedded Linux, ground systems and automation." />
   <meta name="theme-color" content={theme==='dark'?'#101113':'#faf9f6'} />
 </svelte:head>
 <svelte:window onkeydown={dismissMenu} onpointerdown={closeOutside} onfocusin={closeOutside}/>
@@ -110,8 +110,8 @@
       <div class="intro">
         <div class="location"><MapPin size={16} strokeWidth={2.3} aria-hidden="true"/>Greater Houston, TX</div>
         <h1 id="name">Reece DeAlmeida<span>.</span></h1>
-        <p class="intro-line">Incoming Computer Engineering student</p>
-        <p class="intro-copy">I build flight computers and tools for Linux servers. I’m starting at the University of Houston in spring 2027.</p>
+        <p class="intro-line">Computer Engineering student at the University of Houston</p>
+        <p class="intro-copy">I build flight computers and test hardware in the field. I’m on the AIAA rocketry team at UH.</p>
         <div class="actions">
           <a href="#projects" class="primary">View projects</a>
           <a href="#contact" class="secondary">Get in touch</a>
@@ -132,8 +132,8 @@
       <div class="about-grid">
         <div class="bio">
           <p>At nine, I took apart an old desktop and followed the wires to see how everything fit together. I still like tracing a problem from a line of code to a piece of hardware.</p>
-          <p>In high school, I led avionics and simulations for two rocket teams and mentored younger students on launch prep. Now I’m interested in how embedded systems collect data and respond to it in flight.</p>
-          <p>I’m registered for Computer Engineering at the University of Houston and expect to graduate in spring 2029.</p>
+          <p>In high school, I led avionics and simulations for two rocket teams and mentored younger students on launch prep. I also taught rocketry to more than 1,500 elementary students at STEAM events, and built small ESP32 drones with friends. Now I’m interested in how embedded systems collect data and respond to it in flight.</p>
+          <p>I study Computer Engineering at the University of Houston, where I’m a member of IEEE and of AIAA, on its rocketry team. I expect to graduate in spring 2029.</p>
         </div>
         <dl>
           {#each skills as group}
@@ -158,18 +158,26 @@
           </li>
         {/each}
       </ol>
+      <h3 class="schools-title">Education</h3>
+      <ul class="schools">
+        {#each education as item}
+          <li><div class="period">{item.period}</div><div><strong>{item.degree}</strong>{item.school}{#if item.groups}<div>{item.groups}</div>{/if}</div></li>
+        {/each}
+      </ul>
     </div>
   </section>
 
-  <Projects />
+  <Projects paused={reduced||paused} />
 
   <section id="contact" class="band" aria-labelledby="contact-title">
     <div class="inner">
       <h2 id="contact-title">Get in touch<span>.</span></h2>
       <p>I’m looking for computer engineering internships in embedded systems, avionics and automation.</p>
       <div class="actions" style="justify-content:center">
-        <a class="primary" href={profile} target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
+        <a class="primary" href={linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+        <a class="secondary" href={profile} target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
       </div>
+      <p class="open-source">My open source and hobby work is under <a href={openSource} target="_blank" rel="noopener noreferrer">ShookEagle</a>.</p>
     </div>
   </section>
 </main>

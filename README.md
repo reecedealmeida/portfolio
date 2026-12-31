@@ -26,4 +26,5 @@ The static adapter writes the site to `dist/`. For hosting under a path such as 
 - Update projects, experience, skills and links in `src/lib/portfolio.ts`.
 - Edit the introduction and page sections in `src/routes/+page.svelte`.
 - Set colors, typography and layout in `src/routes/style.css`.
+- Change the 3D models in `src/lib/renders/viewer.ts`. Each one uses its project's id, and `static/renders/` holds the still picture shown until it loads.
 - Adjust the rocket and background stars in `src/lib/Constellation.svelte` and `src/lib/sky.ts`.
