@@ -1,6 +1,6 @@
 # Reece DeAlmeida
 
-Personal portfolio built with SvelteKit, Svelte 5 and TypeScript. The site includes a rocket constellation, dark and light themes, keyboard-accessible project tabs and a downloadable résumé.
+Personal portfolio built with SvelteKit, Svelte 5 and TypeScript. The site includes a rocket constellation, dark and light themes and keyboard-accessible project tabs.
 
 ## Run locally
 
@@ -27,4 +27,3 @@ The static adapter writes the site to `dist/`. For hosting under a path such as 
 - Edit the introduction and page sections in `src/routes/+page.svelte`.
 - Set colors, typography and layout in `src/routes/style.css`.
 - Adjust the rocket and background stars in `src/lib/Constellation.svelte` and `src/lib/sky.ts`.
-- Replace `static/Reece_DeAlmeida_Resume.pdf` to update the résumé.
