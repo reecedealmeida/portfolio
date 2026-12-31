@@ -4,28 +4,17 @@
   import { onMount } from 'svelte';
   import { asset } from '$app/paths';
   import MapPin from '@lucide/svelte/icons/map-pin';
-  import Mail from '@lucide/svelte/icons/mail';
-  import Linkedin from '@lucide/svelte/icons/linkedin';
-  import Instagram from '@lucide/svelte/icons/instagram';
+  import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
   import Sun from '@lucide/svelte/icons/sun';
   import Moon from '@lucide/svelte/icons/moon';
   import Menu from '@lucide/svelte/icons/menu';
   import X from '@lucide/svelte/icons/x';
-  import FileText from '@lucide/svelte/icons/file-text';
   import Pause from '@lucide/svelte/icons/pause';
   import Play from '@lucide/svelte/icons/play';
-  import Copy from '@lucide/svelte/icons/copy';
-  import Check from '@lucide/svelte/icons/check';
   import Projects from '$lib/Projects.svelte';
   import Constellation from '$lib/Constellation.svelte';
-  import { contact, sections, experience, skills, type Section } from '$lib/portfolio';
+  import { profile, sections, experience, skills, type Section } from '$lib/portfolio';
   import './style.css';
-
-  const socials = [
-    { name: 'Email', icon: Mail, href:'mailto:'+contact.email },
-    { name: 'LinkedIn', icon: Linkedin, href:contact.linkedin },
-    { name: 'Instagram', icon: Instagram, href:contact.instagram }
-  ];
 
   let theme = $state<'dark'|'light'>('dark');
   let menuOpen = $state(false);
@@ -33,9 +22,6 @@
   let current = $state<Section>('Home');
   let paused = $state(false);
   let reduced = $state(false);
-  let copyStatus = $state('');
-  let copyTimeout: ReturnType<typeof setTimeout>;
-
   function persist(key: string, value: string) {
     try { localStorage.setItem(key,value); } catch { /* Private browsing can block storage. */ }
   }
@@ -56,24 +42,6 @@
   }
   function closeOutside(event: Event) {
     if (menuOpen && event.target instanceof Element && !event.target.closest('header')) menuOpen=false;
-  }
-  async function copyEmail() {
-    clearTimeout(copyTimeout);
-    try {
-      await navigator.clipboard.writeText(contact.email);
-      copyStatus = 'Copied';
-    } catch {
-      const email = document.getElementById('email');
-      const selection = window.getSelection();
-      if(email && selection) {
-        selection.removeAllRanges();
-        const range = document.createRange();
-        range.selectNodeContents(email);
-        selection.addRange(range);
-      }
-      copyStatus = 'Email selected. Use Copy to save it.';
-    }
-    copyTimeout = setTimeout(()=>copyStatus='',3000);
   }
   onMount(()=>{
     theme = document.documentElement.dataset.theme==='light' ? 'light' : 'dark';
@@ -100,7 +68,6 @@
       window.removeEventListener('scroll',syncNav);
       window.removeEventListener('resize',resized);
       motionQuery.removeEventListener('change',setMotion);
-      clearTimeout(copyTimeout);
     };
   });
 </script>
@@ -111,17 +78,6 @@
   <meta name="theme-color" content={theme==='dark'?'#101113':'#faf9f6'} />
 </svelte:head>
 <svelte:window onkeydown={dismissMenu} onpointerdown={closeOutside} onfocusin={closeOutside}/>
-
-{#snippet networks()}
-  <div class="networks">
-    {#each socials as social}
-      <a href={social.href} target={social.name==='Email'?undefined:'_blank'} rel="noopener noreferrer"
-        aria-label={social.name} title={social.name}>
-        <social.icon size={21} strokeWidth={1.75} aria-hidden="true"/>
-      </a>
-    {/each}
-  </div>
-{/snippet}
 
 <a href="#main" class="skip">Skip to content</a>
 <header>
@@ -139,7 +95,7 @@
       <button type="button" class="theme" onclick={changeTheme} aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'}>
         {#if theme==='dark'}<Sun size={20}/>{:else}<Moon size={20}/>{/if}
       </button>
-      <a class="cv" href={asset(contact.resume)} target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab"><FileText size={17} strokeWidth={1.8}/>Résumé</a>
+      <a class="cv" href={profile} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={17} aria-hidden="true"/></a>
       <button class="menu" bind:this={menuButton} aria-expanded={menuOpen} aria-controls="site-nav"
         aria-label={menuOpen?'Close navigation':'Open navigation'} onclick={()=>menuOpen=!menuOpen}>
         {#if menuOpen}<X size={22}/>{:else}<Menu size={22}/>{/if}
@@ -156,7 +112,6 @@
         <h1 id="name">Reece DeAlmeida<span>.</span></h1>
         <p class="intro-line">Incoming Computer Engineering student</p>
         <p class="intro-copy">I build flight computers and tools for Linux servers. I’m starting at the University of Houston in spring 2027.</p>
-        {@render networks()}
         <div class="actions">
           <a href="#projects" class="primary">View projects</a>
           <a href="#contact" class="secondary">Get in touch</a>
@@ -212,14 +167,9 @@
     <div class="inner">
       <h2 id="contact-title">Get in touch<span>.</span></h2>
       <p>I’m looking for computer engineering internships in embedded systems, avionics and automation.</p>
-      <div class="email-row">
-        <a id="email" href={'mailto:'+contact.email}>{contact.email}</a>
-        <button type="button" aria-label="Copy email address" title="Copy email" onclick={copyEmail}>
-          {#if copyStatus==='Copied'}<Check size={19}/>{:else}<Copy size={19}/>{/if}
-        </button>
-        <small role="status">{copyStatus}</small>
+      <div class="actions" style="justify-content:center">
+        <a class="primary" href={profile} target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
       </div>
-      {@render networks()}
     </div>
   </section>
 </main>
