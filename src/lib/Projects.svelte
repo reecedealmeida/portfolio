@@ -50,17 +50,18 @@
       </div>
       <div role="tabpanel" id="project-detail" tabindex="0" aria-labelledby={'tab-'+project.id}>
         <Render {project} {paused} />
-        {#key project.id}
-          <div class="details">
-            <div class="context">{project.context} · {project.year}</div>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <p>{project.result}</p>
+        <!-- Every project is in the page, so search engines and AI tools can read the ones that aren't showing. -->
+        {#each projects as item, i}
+          <div class="details" hidden={i!==chosen}>
+            <div class="context">{item.context} · {item.year}</div>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <p>{item.result}</p>
             <ul aria-label="Tools and focus areas">
-              {#each project.tools as tool}<li>{tool}</li>{/each}
+              {#each item.tools as tool}<li>{tool}</li>{/each}
             </ul>
           </div>
-        {/key}
+        {/each}
       </div>
     </div>
   </div>

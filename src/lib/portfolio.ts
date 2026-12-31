@@ -1,3 +1,8 @@
+/** The address search engines and link previews should use. */
+export const site = 'https://www.reecedealmeida.com';
+export const title = 'Reece DeAlmeida | Computer Engineering Student at the University of Houston';
+export const summary = 'Reece DeAlmeida is a Computer Engineering student at the University of Houston who builds flight computers, rockets and research hardware. Open to internships in embedded systems, avionics and automation.';
+export const resume = '/Reece_DeAlmeida_Resume.pdf';
 export const profile = 'https://github.com/reecedealmeida';
 export const openSource = 'https://github.com/ShookEagle';
 export const linkedin = 'https://www.linkedin.com/in/reece-dealmeida-5b3359325';

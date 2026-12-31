@@ -75,7 +75,7 @@ h1 {font-size:clamp(3.25rem,5.8vw,5.2rem);line-height:1.06;letter-spacing:-.047e
 .networks a {display:grid;place-items:center;width:2.75rem;height:2.75rem;background:var(--surface);border:1px solid var(--line);color:var(--yellow);border-radius:.78rem}
 .networks a:hover {border-color:var(--yellow);background:var(--tint)}
 .actions {gap:.85rem;margin-top:1.73rem}
-.actions a {font-weight:550;display:grid;place-items:center;min-height:3.1rem;border:1px solid transparent;border-radius:4rem;padding:.66rem 1.5rem;line-height:1.3;font-size:1.035rem}
+.actions a {font-weight:550;white-space:nowrap;display:grid;place-items:center;min-height:3.1rem;border:1px solid transparent;border-radius:4rem;padding:.66rem 1.5rem;line-height:1.3;font-size:1.035rem}
 .actions .primary {background-color:var(--button);color:#151410}
 .actions .primary:hover {background-color:#ffdb7d}
 .actions .secondary {border-color:color-mix(in srgb,var(--text) 22%,transparent)}
@@ -111,7 +111,7 @@ dl div+div {margin-top:1.16rem;padding-top:1.16rem;border-top:1px solid var(--li
 #contact {text-align:center}
 #contact h2 {margin-bottom:1.4rem}
 #contact p {max-width:31rem;margin:auto}
-#contact .actions {flex-wrap:wrap}
+.actions {flex-wrap:wrap}
 #contact .open-source {margin-top:1.6rem;font-size:1rem}
 .open-source a {color:var(--yellow);text-decoration:underline;text-underline-offset:.2em}
 .email-row {justify-content:center;margin:1.45rem 0 2rem;position:relative;gap:.24rem}
