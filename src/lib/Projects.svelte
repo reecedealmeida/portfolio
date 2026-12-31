@@ -1,11 +1,16 @@
 <script lang="ts">
   import Cpu from '@lucide/svelte/icons/cpu';
   import Rocket from '@lucide/svelte/icons/rocket';
-  import SatelliteDish from '@lucide/svelte/icons/satellite-dish';
+  import Flame from '@lucide/svelte/icons/flame';
+  import FlaskConical from '@lucide/svelte/icons/flask-conical';
+  import Lightbulb from '@lucide/svelte/icons/lightbulb';
+  import Satellite from '@lucide/svelte/icons/satellite';
   import Server from '@lucide/svelte/icons/server';
   import { projects } from './portfolio';
+  import Render from './Render.svelte';
 
-  const icons = { flight: Cpu, oberth: Rocket, ground: SatelliteDish, deploy: Server };
+  let { paused }: { paused: boolean } = $props();
+  const icons = { flight: Cpu, oberth: Rocket, deploy: Server, ground: Flame, cubesat: Satellite, chamber: FlaskConical, lighting: Lightbulb };
   const options = projects.map(item=>({...item, Icon:icons[item.id]}));
   let chosen = $state(0);
   let project = $derived(projects[chosen]);
@@ -44,6 +49,7 @@
         {/each}
       </div>
       <div role="tabpanel" id="project-detail" tabindex="0" aria-labelledby={'tab-'+project.id}>
+        <Render {project} {paused} />
         {#key project.id}
           <div class="details">
             <div class="context">{project.context} · {project.year}</div>
