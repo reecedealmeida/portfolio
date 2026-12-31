@@ -13,7 +13,8 @@
   import Play from '@lucide/svelte/icons/play';
   import Projects from '$lib/Projects.svelte';
   import Constellation from '$lib/Constellation.svelte';
-  import { profile, openSource, linkedin, sections, experience, education, skills, type Section } from '$lib/portfolio';
+  import { site, title, summary, resume, profile, openSource, linkedin, sections, experience, education, skills, type Section } from '$lib/portfolio';
+  import { person } from '$lib/person';
   import './style.css';
 
   let theme = $state<'dark'|'light'>('dark');
@@ -73,8 +74,21 @@
 </script>
 
 <svelte:head>
-  <title>Reece DeAlmeida — Computer Engineering</title>
-  <meta name="description" content="Reece DeAlmeida, Computer Engineering student at the University of Houston. Projects in avionics, embedded Linux, ground systems and automation." />
+  <title>{title}</title>
+  <meta name="description" content={summary} />
+  <link rel="canonical" href={site+'/'} />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content={site+'/'} />
+  <meta property="og:site_name" content="Reece DeAlmeida" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={summary} />
+  <meta property="og:image" content={site+'/preview.jpg'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Reece DeAlmeida, Computer Engineering student at the University of Houston, beside a 3D model of a red supersonic rocket" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="alternate" type="text/markdown" href={site+'/llms.txt'} title="Plain-text version" />
+  {@html `<script type="application/ld+json">${person}<${''}/script>`}
   <meta name="theme-color" content={theme==='dark'?'#101113':'#faf9f6'} />
 </svelte:head>
 <svelte:window onkeydown={dismissMenu} onpointerdown={closeOutside} onfocusin={closeOutside}/>
@@ -114,6 +128,7 @@
         <p class="intro-copy">I build flight computers and test hardware in the field. I’m on the AIAA rocketry team at UH.</p>
         <div class="actions">
           <a href="#projects" class="primary">View projects</a>
+          <a href={asset(resume)} class="secondary" download>Download resume</a>
           <a href="#contact" class="secondary">Get in touch</a>
         </div>
       </div>
@@ -176,6 +191,7 @@
       <div class="actions" style="justify-content:center">
         <a class="primary" href={linkedin} target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
         <a class="secondary" href={profile} target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
+        <a class="secondary" href={asset(resume)} download>Download resume</a>
       </div>
       <p class="open-source">My open source and hobby work is under <a href={openSource} target="_blank" rel="noopener noreferrer">ShookEagle</a>.</p>
     </div>
